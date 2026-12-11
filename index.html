@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sweety Beta! | 12th December</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-screen celebration confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating clickable balloons/hearts layer -->
+  <div id="floating-layer" aria-hidden="true"></div>
+
+  <!-- Top Navigation & Gamified HUD -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-heart">&#10084;</span>
+      <span>Sweety Beta's Day</span>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat-pill" title="Birthday Joy Score">
+        <span>&#10024; Joy:</span>
+        <strong id="joy-score">0</strong>
+      </div>
+      <div class="stat-pill" title="Birthday Quests Completed">
+        <span>&#127942; Quests:</span>
+        <strong id="quest-count">0 / 5</strong>
+      </div>
+      <button id="music-btn" class="btn-icon" type="button" aria-label="Play birthday tune">
+        &#127925; Tune
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="card hero-card">
+      <div class="date-badge">&#127874; 12th December Special</div>
+      <h1 class="hero-title">Happy Birthday, <span>Sweety Beta</span>!</h1>
+      <p class="hero-subtitle">
+        A little pink, white &amp; red wonderland made just for you.
+        Complete the birthday quests below to unlock your surprise!
+      </p>
+
+      <!-- Countdown / Birthday Banner -->
+      <div class="countdown-box" id="countdown-box">
+        <p class="countdown-label" id="countdown-label">Countdown to 12th December</p>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="time-unit">
+            <span id="days">00</span>
+            <small>Days</small>
+          </div>
+          <div class="time-unit">
+            <span id="hours">00</span>
+            <small>Hours</small>
+          </div>
+          <div class="time-unit">
+            <span id="minutes">00</span>
+            <small>Mins</small>
+          </div>
+          <div class="time-unit">
+            <span id="seconds">00</span>
+            <small>Secs</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button id="celebrate-btn" class="btn btn-primary" type="button">
+          &#127881; Shower Confetti!
+        </button>
+        <button id="spawn-balloons-btn" class="btn btn-secondary" type="button">
+          &#127880; Pop More Hearts (+5 Joy)
+        </button>
+      </div>
+    </section>
+
+    <!-- Birthday Quest Progress Bar -->
+    <section class="card quest-card">
+      <div class="quest-header">
+        <h2>&#127775; Birthday Quest Checklist</h2>
+        <span id="quest-status-text">0 of 5 completed</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <ul class="quest-list">
+        <li id="quest-gift" class="quest-item">
+          <span class="check-dot"></span>
+          Open your secret birthday gift box
+        </li>
+        <li id="quest-pops" class="quest-item">
+          <span class="check-dot"></span>
+          Pop 5 floating balloons/hearts (<span id="pop-progress">0</span>/5)
+        </li>
+        <li id="quest-quiz" class="quest-item">
+          <span class="check-dot"></span>
+          Play the Sibling Trivia Birthday Quiz
+        </li>
+        <li id="quest-memory" class="quest-item">
+          <span class="check-dot"></span>
+          Match all pairs in Birthday Memory Match
+        </li>
+        <li id="quest-scratch" class="quest-item">
+          <span class="check-dot"></span>
+          Scratch all 3 Birthday Wish Cards (<span id="scratch-progress">0</span>/3)
+        </li>
+      </ul>
+    </section>
+
+    <!-- Two-Column Interactive Activities: Photo Carousel + Gift Box -->
+    <div class="interactive-grid">
+      <!-- Continuously Sliding Photo Carousel (1 image at a time) -->
+      <section class="card carousel-card">
+        <h2>&#128248; Sweet Memories</h2>
+        <p class="section-hint">Special moments with Sweety Beta</p>
+
+        <div class="carousel-viewport" id="photo-carousel" aria-label="Sweety Beta photo carousel">
+          <div class="carousel-track" id="carousel-track">
+            <div class="carousel-slide">
+              <img src="images/photo1.jpg" alt="Sweety Beta memory 1" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/photo2.jpg" alt="Sweety Beta memory 2" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/photo3.jpg" alt="Sweety Beta memory 3" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/photo4.jpg" alt="Sweety Beta memory 4" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/photo5.jpg" alt="Sweety Beta memory 5" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/WhatsApp%20Image%202026-12-11%20at%2023.22.53%20(1).jpeg" alt="Sweety Beta memory 6" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/WhatsApp%20Image%202026-12-11%20at%2023.23.15.jpeg" alt="Sweety Beta memory 7" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/WhatsApp%20Image%202026-12-11%20at%2023.23.16.jpeg" alt="Sweety Beta memory 8" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/WhatsApp%20Image%202026-12-11%20at%2023.24.06%20(1).jpeg" alt="Sweety Beta memory 9" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/WhatsApp%20Image%202026-12-11%20at%2023.24.08.jpeg" alt="Sweety Beta memory 10" />
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="carousel-dots" aria-label="Photo slide indicators"></div>
+      </section>
+
+      <!-- Interactive Gift Box -->
+      <section class="card gift-card">
+        <h2>&#127873; Your Birthday Gift</h2>
+        <p class="section-hint">Click the gift box to unwrap your birthday note.</p>
+
+        <div class="gift-stage">
+          <button id="gift-box-btn" class="gift-box" type="button" aria-label="Open birthday gift">
+            <span class="gift-lid">
+              <span class="gift-bow"></span>
+            </span>
+            <span class="gift-body">
+              <span class="gift-ribbon-v"></span>
+            </span>
+          </button>
+        </div>
+
+        <div id="gift-note" class="gift-note hidden">
+          <h3>&#128140; Dear Sweety Beta,</h3>
+          <p>
+            Wishing the happiest 12th December to the sweetest sister ever!
+            May your year ahead be filled with endless smiles, big dreams,
+            and all the love in the world.
+          </p>
+          <span class="note-sign">— With lots of love &#10084;</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Mini-Game Arcade Section -->
+    <section class="card arcade-card" id="arcade-section">
+      <div class="arcade-badge">&#127918; Birthday Arcade</div>
+      <h2>Sweety Beta's 3-Game Birthday Zone</h2>
+      <p class="section-hint">
+        Tap a game below to play — earn Joy points &amp; finish every quest!
+      </p>
+
+      <!-- Mobile-friendly Game Tabs -->
+      <div class="arcade-tabs" role="tablist" aria-label="Birthday Mini Games">
+        <button
+          class="arcade-tab active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-game="quiz"
+        >
+          <span>&#10067;</span> Sibling Quiz
+        </button>
+        <button
+          class="arcade-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-game="memory"
+        >
+          <span>&#127183;</span> Memory Match
+        </button>
+        <button
+          class="arcade-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-game="scratch"
+        >
+          <span>&#10024;</span> Scratch Cards
+        </button>
+      </div>
+
+      <div id="game-arena" class="game-arena">
+        <!-- GAME 1: Fancy Sibling Trivia Quiz -->
+        <div id="panel-quiz" class="game-panel active" role="tabpanel">
+          <div class="quiz-top-meta">
+            <span id="quiz-counter" class="meta-pill">Question 1 / 5</span>
+            <span id="quiz-streak" class="meta-pill streak-pill">&#128293; Streak: 0</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+          </div>
+
+          <div id="quiz-play-area" class="quiz-play-area">
+            <div class="quiz-question-box">
+              <span id="quiz-category" class="quiz-category">Birthday Special</span>
+              <h3 id="quiz-question-text">Loading question...</h3>
+            </div>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+            <button id="quiz-next-btn" class="btn btn-primary hidden" type="button">
+              Next Question &#8594;
+            </button>
+          </div>
+
+          <div id="quiz-result-area" class="quiz-result-area hidden">
+            <div class="result-crown">&#128081;</div>
+            <h3 id="quiz-result-title">Birthday Quiz Complete!</h3>
+            <p id="quiz-result-score" class="result-score"></p>
+            <p id="quiz-result-message" class="result-message"></p>
+            <button id="quiz-restart-btn" class="btn btn-primary" type="button">
+              &#128260; Play Quiz Again
+            </button>
+          </div>
+        </div>
+
+        <!-- GAME 2: Birthday Memory Card Match -->
+        <div id="panel-memory" class="game-panel hidden" role="tabpanel">
+          <div class="memory-hud">
+            <span class="meta-pill">Moves: <strong id="memory-moves">0</strong></span>
+            <span class="meta-pill">Matches: <strong id="memory-matches">0 / 6</strong></span>
+            <span class="meta-pill">Time: <strong id="memory-timer">00:00</strong></span>
+          </div>
+
+          <div id="memory-grid" class="memory-grid" aria-label="Memory match cards"></div>
+
+          <div id="memory-win-banner" class="memory-win-banner hidden">
+            &#127881; Amazing memory, Sweety Beta! All 6 pairs matched!
+          </div>
+
+          <div class="memory-actions">
+            <button id="memory-restart-btn" class="btn btn-secondary" type="button">
+              &#128256; Shuffle &amp; Restart
+            </button>
+          </div>
+        </div>
+
+        <!-- GAME 3: Scratch-Off Birthday Cards -->
+        <div id="panel-scratch" class="game-panel hidden" role="tabpanel">
+          <p class="scratch-instruction">
+            &#128070; Rub your finger (or drag mouse) across each pink foil card to reveal your wishes!
+          </p>
+
+          <div id="scratch-grid" class="scratch-grid"></div>
+
+          <div class="scratch-actions">
+            <button id="scratch-reset-btn" class="btn btn-secondary" type="button">
+              &#10024; New Foil Cards
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Made with &#10084; for <strong>Sweety Beta</strong> &bull; 12th December
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
